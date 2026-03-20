@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RichImports | Luxury Streetwear & Sneakers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0A0A0A;
+            --card-bg: #141414;
+            --gold: #D4AF37;
+            --gold-bright: #FFD700;
+            --text-gray: #A0A0A0;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --whatsapp: #25D366;
+            --telegram: #0088cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 280px;
+            height: 110px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+       .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+        .search-bar {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            outline: none;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus { width: 250px; border-color: var(--gold); }
+
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon-wrapper:hover { transform: scale(1.1); color: var(--gold); }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--gold);
+            color: black;
+            font-size: 11px;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        aside {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: #000;
+            border-right: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 101;
+        }
+
+        .nav-menu {
+            margin-top: 60px;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-gray);
+            text-decoration: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            background: var(--glass);
+            color: var(--gold);
+            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        main {
+            margin-left: 280px;
+            padding: 120px 40px 40px;
+            min-height: 100vh;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--gold);
+            padding-left: 20px;
+            text-transform: capitalize;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 15px rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            background: #1a1a1a;
+        }
+
+        .product-card:hover .product-img { transform: scale(1.05); }
+
+        .product-brand {
+            color: var(--gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            height: 50px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            width: 100%;
+            background: linear-gradient(45deg, var(--gold), #B8860B);
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-add:hover {
+            background: var(--gold-bright);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .contact-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: var(--transition);
+        }
+
+        .contact-btn:hover { transform: scale(1.1) rotate(5deg); }
+        .btn-whatsapp { background-color: var(--whatsapp); }
+        .btn-telegram { background-color: var(--telegram); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid var(--gold);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .cart-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width { grid-column: span 2; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 14px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+        input:focus { border-color: var(--gold); }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translate(-50%, 150%);
+            background: var(--gold);
+            color: black;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+        }
+        #toast.show { transform: translate(-50%, 0); }
+
+        .color-selector { display: flex; gap: 15px; margin: 15px 0; }
+        .color-option { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: 0.3s; }
+        .color-option.active { border-color: var(--gold); transform: scale(1.2); }
+        .bg-preto { background: #000; }
+        .bg-branco { background: #fff; border: 1px solid #ddd; }
+        .bg-azul { background: #0047AB; }
+        .size-selector { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 15px 0; }
+        .size-btn { padding: 8px; border: 1px solid var(--glass-border); background: transparent; color: white; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .size-btn.active { background: var(--gold); color: black; border-color: var(--gold); }
+
+        @media (max-width: 992px) {
+            aside { width: 0; padding: 0; overflow: hidden; }
+            header { left: 0; }
+            main { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <nav class="nav-menu">
+            <div class="nav-link active" onclick="updateNav(this); loadCategory('tênis')">Tênis</div>
+            <div class="nav-link" onclick="updateNav(this); loadCategory('chinelos')">Chinelos</div>
+            <div class="nav-link" onclick="updateNav(this); loadCategory('camisetas')">Camisetas</div>
+            <div class="nav-link" onclick="updateNav(this); loadCategory('calças')">Calças</div>
+            <div class="nav-link" onclick="updateNav(this); loadCategory('shorts')">Shorts</div>
+        </nav>
+    </aside>
+
+    <header>
+<div class="header-left">
+    <img src="logo.jpg" class="logo-img">
+    <span class="logo-text">RichImports</span>
+</div>
+        <div class="header-actions">
+            <input type="text" class="search-bar" placeholder="Buscar grife..." onkeyup="filterProducts(this.value)">
+            <div class="cart-icon-wrapper" onclick="toggleModal('cart-modal', true)">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path></svg>
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="category-title" id="cat-title">Tênis Exclusivos</h2>
+        <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <div class="floating-contact">
+        <a href="https://wa.me/5500000000000" target="_blank" class="contact-btn btn-whatsapp">
+            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.483 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.308 1.656zm6.29-4.115c1.53.912 3.175 1.398 4.862 1.398 5.276 0 9.566-4.291 9.568-9.568 0-2.555-1.013-4.965-2.855-6.808-1.84-1.841-4.248-2.854-6.809-2.854-5.277 0-9.565 4.291-9.569 9.568 0 2.125.689 4.14 1.995 5.845l-.427 1.558.427-.427-.427 1.558 1.705-.448zm11.387-5.477c-.312-.156-1.847-.91-2.133-1.014-.286-.104-.494-.156-.701.156-.207.312-.806 1.014-.988 1.222-.182.208-.364.234-.676.078-.312-.156-1.316-.484-2.507-1.547-.927-.827-1.552-1.848-1.734-2.16-.182-.312-.019-.481.137-.636.141-.14.312-.364.468-.546.156-.182.208-.312.312-.52.104-.208.052-.39-.026-.546-.078-.156-.701-1.689-.961-2.313-.253-.607-.51-.525-.701-.535-.181-.009-.389-.011-.597-.011s-.546.078-.832.39c-.286.312-1.092 1.066-1.092 2.6s1.118 3.016 1.274 3.224c.156.208 2.199 3.358 5.326 4.704.744.321 1.324.512 1.777.656.748.237 1.43.204 1.968.124.599-.089 1.847-.754 2.107-1.444.26-.69.26-1.284.182-1.414-.079-.129-.286-.208-.597-.364z"/></svg>
+        </a>
+        <a href="https://t.me/richimports" target="_blank" class="contact-btn btn-telegram">
+            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.891 8.146l-2.003 9.445c-.149.659-.541.823-1.091.513l-3.051-2.246-1.472 1.417c-.163.163-.3.3-.615.3l.219-3.111 5.662-5.116c.246-.219-.054-.341-.381-.124l-6.999 4.408-3.015-.943c-.655-.205-.667-.655.137-.968l11.771-4.535c.545-.203 1.022.124.843.843z"/></svg>
+        </a>
+    </div>
+
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-content" style="display: flex; flex-direction: column; gap: 20px;">
+            <span class="close-modal" onclick="toggleModal('detail-modal', false)">&times;</span>
+            <div style="display: flex; gap: 30px; align-items: flex-start;">
+                <img id="detail-img" src="" style="width: 200px; height: 200px; object-fit: cover; border-radius: 15px; border: 1px solid var(--gold);">
+                <div style="flex: 1;">
+                    <p id="detail-brand" class="product-brand"></p>
+                    <h2 id="detail-name" style="font-family: 'Playfair Display'; font-size: 24px;"></h2>
+                    <p id="detail-price" class="product-price" style="font-size: 22px; margin-top: 10px;"></p>
+                </div>
+            </div>
+            <div>
+                <label>Escolha a Cor:</label>
+                <div class="color-selector">
+                    <div class="color-option bg-preto active" onclick="selectColor('Preto', this)"></div>
+                    <div class="color-option bg-branco" onclick="selectColor('Branco', this)"></div>
+                    <div class="color-option bg-azul" onclick="selectColor('Azul', this)"></div>
+                </div>
+            </div>
+            <div>
+                <label>Escolha o Tamanho:</label>
+                <div class="size-selector" id="detail-sizes"></div>
+            </div>
+            <button class="btn-add" id="btn-confirm-add">Adicionar à Sacola</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('cart-modal', false)">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Seu Carrinho</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                Total: <span id="cart-total-price" style="color: var(--gold);">R$ 0,00</span>
+            </div>
+            <button class="btn-add" style="margin-top: 20px;" onclick="openCheckout()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal-1">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('checkout-modal-1', false)">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Dados de Entrega</h2>
+            <form id="form-checkout" onsubmit="event.preventDefault(); nextStep();">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Nome Completo</label>
+                        <input type="text" id="c-nome" required placeholder="Ex: Carlos Magnus">
+                    </div>
+                    <div class="form-group">
+                        <label>CPF</label>
+                        <input type="text" id="cpf" required placeholder="000.000.000-00" oninput="maskCPF(this)">
+                    </div>
+                    <div class="form-group">
+                        <label>CEP</label>
+                        <input type="text" id="cep" required placeholder="00000-000" oninput="maskCEP(this)">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Endereço</label>
+                        <input type="text" required placeholder="Rua das Grifes, 1000">
+                    </div>
+                </div>
+                <button type="submit" class="btn-add" style="margin-top: 20px;">Continuar para Pagamento</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal-2">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('checkout-modal-2', false)">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Pagamento</h2>
+            <div class="payment-methods">
+                <div class="pay-btn active" id="btn-pix" onclick="selectPayment('pix')">PIX</div>
+                <div class="pay-btn" id="btn-card" onclick="selectPayment('card')">Cartão de Crédito</div>
+            </div>
+            <div id="pix-area" style="text-align: center; margin-top: 30px;">
+                <p style="margin-bottom: 15px;">Escaneie o QR Code:</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PagamentoSimulado" style="border: 5px solid white; border-radius: 10px;">
+                <p style="margin-top: 15px; font-size: 14px; color: var(--text-gray);">financeiro@importlux.com.br</p>
+            </div>
+            <div id="card-area" style="display: none; margin-top: 30px;">
+                <div class="form-group">
+                    <label>Número do Cartão</label>
+                    <input type="text" id="card-number" placeholder="0000 0000 0000 0000" oninput="maskCard(this)">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Validade</label>
+                        <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" oninput="maskExpiry(this)">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="card-cvv" placeholder="000" maxlength="4">
+                    </div>
+                </div>
+            </div>
+            <button class="btn-add" style="margin-top: 30px;" onclick="finishOrder()">Pagar Agora</button>
+        </div>
+    </div>
+
+    <div id="toast">Adicionado!</div>
+
+    <script>
+        const products = [
+            { id: 1, category: 'tênis', brand: 'Jordan', name: 'Air Jordan 1 High OG Chicago', price: 2899.00, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772' },
+            { id: 2, category: 'tênis', brand: 'Nike', name: 'Dunk Low Retro Black White', price: 999.00, img: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519' },
+            { id: 3, category: 'tênis', brand: 'Adidas', name: 'Yeezy Boost 350 V2 Onyx', price: 2100.00, img: 'https://images.unsplash.com/photo-1586525198428-225f6f12cff5' },
+            { id: 4, category: 'tênis', brand: 'Balenciaga', name: 'Triple S Allover Logo', price: 6500.00, img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a' },
+            { id: 5, category: 'tênis', brand: 'New Balance', name: '9060 Sea Salt', price: 1400.00, img: 'https://images.unsplash.com/photo-1539185441755-769473a23570' },
+            
+            { id: 6, category: 'chinelos', brand: 'Gucci', name: 'GG Supreme Tiger Slide', price: 2200.00, img: 'https://images.unsplash.com/photo-1603487759182-23b8859ed626' },
+            { id: 7, category: 'chinelos', brand: 'Yeezy', name: 'Yeezy Slide Pure', price: 1100.00, img: 'https://images.unsplash.com/photo-1628149455678-16f37bc392f4' },
+            { id: 8, category: 'chinelos', brand: 'Versace', name: 'Medusa Biggie Slides', price: 3400.00, img: 'https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3' },
+            { id: 9, category: 'chinelos', brand: 'Nike', name: 'Benassi JDI Floral', price: 249.00, img: 'https://images.unsplash.com/photo-1596463059283-da257325bee8' },
+            { id: 10, category: 'chinelos', brand: 'Off-White', name: 'Industrial Slide Yellow', price: 1800.00, img: 'https://images.unsplash.com/photo-1616432043562-3671ea2e5242' },
+
+            { id: 11, category: 'camisetas', brand: 'Supreme', name: 'Box Logo Hooded Tee', price: 1200.00, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab' },
+            { id: 12, category: 'camisetas', brand: 'Off-White', name: 'Caravaggio Arrows Tee', price: 2400.00, img: 'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb' },
+            { id: 13, category: 'camisetas', brand: 'Palm Angels', name: 'Classic Logo Oversized', price: 1900.00, img: 'https://images.unsplash.com/photo-1576566582410-d023253b8110' },
+            { id: 14, category: 'camisetas', brand: 'Essentials', name: 'Fear of God Tee Moss', price: 650.00, img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a' },
+            { id: 15, category: 'camisetas', brand: 'Balmain', name: 'Paris Logo Cotton Tee', price: 3100.00, img: 'https://images.unsplash.com/photo-1527719327859-c6ce80353573' },
+
+            { id: 16, category: 'calças', brand: 'Amiri', name: 'MX1 Leather Patch Jean', price: 7800.00, img: 'https://images.unsplash.com/photo-1542272604-787c3835535d' },
+            { id: 17, category: 'calças', brand: 'Fear of God', name: 'The California Lounge Pant', price: 4200.00, img: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea' },
+            { id: 18, category: 'calças', brand: 'Nike Tech', name: 'Tech Fleece Jogger Black', price: 649.00, img: 'https://images.unsplash.com/photo-1475178626620-a4d074967452' },
+            { id: 19, category: 'calças', brand: 'Off-White', name: 'Diagonal Stripe Cargo', price: 5400.00, img: 'https://images.unsplash.com/photo-1517441551065-4f4007f3ed63' },
+            { id: 20, category: 'calças', brand: 'Diesel', name: 'D-Strukt Slim Fit', price: 1800.00, img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246' },
+
+            { id: 21, category: 'shorts', brand: 'Eric Emanuel', name: 'EE Basic Short Navy/Red', price: 980.00, img: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b' },
+            { id: 22, category: 'shorts', brand: 'BAPE', name: 'Shark Mesh Basketball Short', price: 2200.00, img: 'https://images.unsplash.com/photo-1519273108423-e6277657990c' },
+            { id: 23, category: 'shorts', brand: 'Rhude', name: 'Logo Embroidery Short', price: 3100.00, img: 'https://images.unsplash.com/photo-1617135671624-9988a0e88849' },
+            { id: 24, category: 'shorts', brand: 'Nike x Drake', name: 'Nocta Basketball Short', price: 549.00, img: 'https://images.unsplash.com/photo-1565041714845-a0c6c5e49963' },
+            { id: 25, category: 'shorts', brand: 'Essentials', name: 'Sweat Short Harvest', price: 720.00, img: 'https://images.unsplash.com/photo-1562157873-818bc0726f68' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('importlux_cart')) || [];
+        let currentSelectedColor = 'Preto';
+        let currentSelectedSize = null;
+        let selectedPaymentMethod = 'pix';
+
+        function validateCPF(cpf) {
+            cpf = cpf.replace(/[^\d]+/g, '');
+            if (cpf.length !== 11 || !!cpf.match(/(\d)\1{10}/)) return false;
+            let sum = 0, rest;
+            for (let i = 1; i <= 9; i++) sum = sum + parseInt(cpf.substring(i - 1, i)) * (11 - i);
+            rest = (sum * 10) % 11;
+            if ((rest == 10) || (rest == 11)) rest = 0;
+            if (rest != parseInt(cpf.substring(9, 10))) return false;
+            sum = 0;
+            for (let i = 1; i <= 10; i++) sum = sum + parseInt(cpf.substring(i - 1, i)) * (12 - i);
+            rest = (sum * 10) % 11;
+            if ((rest == 10) || (rest == 11)) rest = 0;
+            return (rest == parseInt(cpf.substring(10, 11)));
+        }
+
+        function validateCardNumber(number) {
+            let nCheck = 0, bEven = false;
+            number = number.replace(/\D/g, "");
+            for (let n = number.length - 1; n >= 0; n--) {
+                let cDigit = number.charAt(n), nDigit = parseInt(cDigit, 10);
+                if (bEven && (nDigit *= 2) > 9) nDigit -= 9;
+                nCheck += nDigit;
+                bEven = !bEven;
+            }
+            return (nCheck % 10) == 0 && number.length >= 13;
+        }
+
+        function validateExpiry(value) {
+            if (!/^\d{2}\/\d{2}$/.test(value)) return false;
+            const [m, a] = value.split('/').map(Number);
+            const now = new Date();
+            const exp = new Date(2000 + a, m - 1);
+            return m > 0 && m <= 12 && exp > now;
+        }
+
+        function updateNav(el) {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function loadCategory(cat) {
+            const grid = document.getElementById('product-grid');
+            const title = document.getElementById('cat-title');
+            title.innerText = cat === 'tênis' ? 'Tênis Exclusivos' : cat;
+            grid.innerHTML = '';
+            
+            const filtered = products.filter(p => p.category === cat);
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openProductDetail(p.id);
+                card.innerHTML = `
+                    <img src="${p.img}" class="product-img">
+                    <p class="product-brand">${p.brand}</p>
+                    <h3 class="product-name">${p.name}</h3>
+                    <p class="product-price">R$ ${p.price.toLocaleString('pt-BR')}</p>
+                    <button class="btn-add">Ver Opções</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(query) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) || 
+                p.brand.toLowerCase().includes(query.toLowerCase())
+            );
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openProductDetail(p.id);
+                card.innerHTML = `
+                    <img src="${p.img}" class="product-img">
+                    <p class="product-brand">${p.brand}</p>
+                    <h3 class="product-name">${p.name}</h3>
+                    <p class="product-price">R$ ${p.price.toLocaleString('pt-BR')}</p>
+                    <button class="btn-add">Ver Opções</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openProductDetail(id) {
+            const p = products.find(prod => prod.id === id);
+            currentSelectedSize = null;
+            document.getElementById('detail-img').src = p.img;
+            document.getElementById('detail-brand').innerText = p.brand;
+            document.getElementById('detail-name').innerText = p.name;
+            document.getElementById('detail-price').innerText = `R$ ${p.price.toLocaleString('pt-BR')}`;
+            
+            const sizeContainer = document.getElementById('detail-sizes');
+            sizeContainer.innerHTML = '';
+            const sizes = (p.category === 'tênis' || p.category === 'chinelos') ? [37, 38, 39, 40, 41, 42, 43, 44] : ['PP', 'P', 'M', 'G', 'GG', 'XG'];
+            
+            sizes.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'size-btn';
+                btn.innerText = s;
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSelectedSize = s;
+                };
+                sizeContainer.appendChild(btn);
+            });
+            
+            document.getElementById('btn-confirm-add').onclick = () => addToCart(p.id);
+            toggleModal('detail-modal', true);
+        }
+
+        function addToCart(id) {
+            if(!currentSelectedSize) return alert("Por favor, selecione um tamanho antes de continuar.");
+            const product = products.find(p => p.id === id);
+            cart.push({ 
+                ...product, 
+                cartKey: Date.now(), 
+                color: currentSelectedColor, 
+                size: currentSelectedSize, 
+                qty: 1 
+            });
+            saveCart();
+            updateCartUI();
+            toggleModal('detail-modal', false);
+            showToast("Item adicionado com sucesso!");
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div style="flex:1">
+                            <p style="font-weight:600">${item.name}</p>
+                            <small style="color:var(--text-gray)">${item.color} | Tam: ${item.size}</small>
+                        </div>
+                        <div style="text-align:right">
+                            <p style="color:var(--gold); font-weight:bold">R$ ${item.price.toLocaleString('pt-BR')}</p>
+                            <small onclick="removeFromCart(${index})" style="color:red; cursor:pointer">Remover</small>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('cart-total-price').innerText = `R$ ${total.toLocaleString('pt-BR')}`;
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function nextStep() {
+            const cpfValue = document.getElementById('cpf').value;
+            if(!validateCPF(cpfValue)) return alert("CPF Inválido! Por favor, verifique os dígitos.");
+            toggleModal('checkout-modal-1', false);
+            toggleModal('checkout-modal-2', true);
+        }
+
+        function finishOrder() {
+            if(selectedPaymentMethod === 'card') {
+                const num = document.getElementById('card-number').value;
+                const exp = document.getElementById('card-expiry').value;
+                const cvv = document.getElementById('card-cvv').value;
+                if(!validateCardNumber(num)) return alert("Número de cartão inválido.");
+                if(!validateExpiry(exp)) return alert("Data de validade inválida ou expirada.");
+                if(cvv.length < 3) return alert("CVV incompleto.");
+            }
+            alert('Transação processada! Acompanhe seu pedido pelo e-mail.');
+            cart = [];
+            saveCart();
+            location.reload();
+        }
+
+        function selectPayment(t) { 
+            selectedPaymentMethod = t;
+            document.getElementById('btn-pix').classList.toggle('active', t === 'pix');
+            document.getElementById('btn-card').classList.toggle('active', t === 'card');
+            document.getElementById('pix-area').style.display = t === 'pix' ? 'block' : 'none';
+            document.getElementById('card-area').style.display = t === 'card' ? 'block' : 'none';
+        }
+
+        function toggleModal(id, show) { document.getElementById(id).style.display = show ? 'flex' : 'none'; }
+        function saveCart() { localStorage.setItem('importlux_cart', JSON.stringify(cart)); }
+        function openCheckout() { if(cart.length === 0) return alert("Adicione itens ao carrinho primeiro."); toggleModal('cart-modal', false); toggleModal('checkout-modal-1', true); }
+        function selectColor(c, el) { currentSelectedColor = c; document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active')); el.classList.add('active'); }
+        function showToast(m) { const t = document.getElementById('toast'); t.innerText = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+        
+        function maskCPF(i) { i.value = i.value.replace(/\D/g, "").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2").substring(0, 14); }
+        function maskCEP(i) { i.value = i.value.replace(/\D/g, "").replace(/(\d{5})(\d)/, "$1-$2").substring(0, 9); }
+        function maskCard(i) { i.value = i.value.replace(/\D/g, "").replace(/(\d{4})(\d)/g, "$1 ").trim().substring(0, 19); }
+        function maskExpiry(i) { 
+            let v = i.value.replace(/\D/g, "");
+            if(v.length > 2) v = v.substring(0,2) + "/" + v.substring(2,4);
+            i.value = v;
+        }
+
+        window.onload = () => { loadCategory('tênis'); updateCartUI(); };
+    </script>
+</body>
+</html>
